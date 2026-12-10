@@ -264,6 +264,16 @@ if (sitemapSet.has(ORIGIN + '/docs/lifestyle/Culture/chiri-nouryoku-kentei-2kyuu
   fail('Ended qualification must not be in sitemap');
 }
 
+const gitlabPath = '/docs/technology/Development/gitlab-certified-associate/';
+if (!sitemapSet.has(ORIGIN + gitlabPath)) fail('Verified GitLab Fundamentals page missing from sitemap');
+const gitlabHtml = await verifyPage(gitlabPath, {
+  indexable: true,
+  schemaTypes: ['WebPage', 'EducationalOccupationalCredential', 'BreadcrumbList'],
+});
+for (const term of ['Fundamentals Associate', '75分', '75％', '14日間', '150米ドル']) {
+  if (!gitlabHtml.includes(term)) fail('GitLab current exam information missing: ' + term);
+}
+
 const mosBlog = await verifyPage('/blog/mos-qualification-guide/', {
   indexable: true,
   schemaTypes: ['BlogPosting'],
