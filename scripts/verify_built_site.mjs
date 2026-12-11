@@ -1,5 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import qualificationIndexPlugin from '../plugins/qualification-index/index.mjs';
 
 const ROOT = process.cwd();
 const BUILD = path.join(ROOT, 'build');
@@ -141,6 +144,85 @@ async function verifyPage(pathname, options = {}) {
 
 if (!(await exists(BUILD))) fail('build directory does not exist');
 
+// Exercise the actual index plugin, not a duplicated approximation of its
+// parser. The current two source documents are production regression cases.
+const currentIndex = await qualificationIndexPlugin({siteDir:ROOT}).loadContent();
+for (const id of [
+  'creative/Media/gijutsu/butai-kikou-chousei-ginoushi-2kyuu',
+  'business/Marketing/seo-kentei-2kyuu',
+]) {
+  const record=currentIndex.qualifications.find(item=>item.id===id);
+  assert.ok(record, 'Missing regression document: '+id);
+  assert.deepEqual(record.studyHours,{min:null,max:null,label:'情報なし'},id);
+}
+const hoursFixtures = [
+  [
+    "勉強時間は、このページの確認日時点で一次資料から再現できないため掲載しません。負荷を見る材料は、学科50題・1時間40分です。",
+    "情報なし"
+  ],
+  [
+    "## 学習時間\n\n学科試験は1時間40分です。",
+    "情報なし"
+  ],
+  [
+    "勉強時間は掲載しません。\n\n試験時間：2時間",
+    "情報なし"
+  ],
+  [
+    "以前掲載した勉強時間30〜50時間を削除しました。",
+    "情報なし"
+  ],
+  [
+    "勉強時間は50〜100時間とする一次資料は見つからない。",
+    "情報なし"
+  ],
+  [
+    "学習時間：60時間",
+    "約60時間"
+  ],
+  [
+    "| **勉強時間** | 約50〜100時間 |",
+    "50〜100時間"
+  ],
+  [
+    "勉強時間の目安は約80時間。",
+    "約80時間"
+  ],
+  [
+    "勉強時間は100時間。学科試験は2時間。",
+    "約100時間"
+  ],
+  [
+    "学習時間：1時間40分",
+    "情報なし"
+  ],
+  [
+    "勉強時間：40時間\n\n学習時間：60時間",
+    "情報なし"
+  ]
+];
+const fixtureRoot=await fs.mkdtemp(path.join(os.tmpdir(),'shikaku-study-hours-'));
+try {
+  const docs=path.join(fixtureRoot,'docs','creative');
+  await fs.mkdir(docs,{recursive:true});
+  for (const [i,[body]] of hoursFixtures.entries()) {
+    await fs.writeFile(path.join(docs,'fixture-'+i+'.md'),'# Fixture '+i+'\n\n'+body);
+  }
+  await fs.writeFile(path.join(docs,'explicit.md'),'---\nstudy_hours_min: 90\nstudy_hours_max: 120\n---\n\n# Explicit\n\n勉強時間は掲載しません。学科試験は1時間です。');
+  await fs.writeFile(path.join(docs,'explicit-unknown.md'),'---\nstudy_hours_label: 情報なし\n---\n\n# Explicit unknown\n\n勉強時間：60時間');
+  const generated=await qualificationIndexPlugin({siteDir:fixtureRoot}).loadContent();
+  for (const [i,[,expected]] of hoursFixtures.entries()) {
+    const row=generated.qualifications.find(item=>item.id==='creative/fixture-'+i);
+    assert.equal(row?.studyHours.label,expected,'Study-hours fixture '+i);
+  }
+  assert.deepEqual(generated.qualifications.find(item=>item.id==='creative/explicit')?.studyHours,{min:90,max:120,label:'90〜120時間'});
+  assert.deepEqual(generated.qualifications.find(item=>item.id==='creative/explicit-unknown')?.studyHours,{min:null,max:null,label:'情報なし'});
+} finally {
+  await fs.rm(fixtureRoot,{recursive:true,force:true});
+}
+console.log('Study-hours index regression: 2 real documents, 13 fixtures passed.');
+
+
 const sitemapXml = await fs.readFile(path.join(BUILD, 'sitemap.xml'), 'utf8');
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((m) =>
   decodeXml(m[1].trim()),
@@ -228,6 +310,17 @@ if (home.includes('"SearchAction"') || home.includes("'SearchAction'")) {
 }
 
 await verifyPage('/explore/', {noindex: true});
+
+for (const pathname of [
+  '/docs/creative/Media/gijutsu/butai-kikou-chousei-ginoushi-2kyuu/',
+  '/docs/business/Marketing/seo-kentei-2kyuu/',
+]) {
+  const html=await verifyPage(pathname);
+  const panel=html.match(/<aside\b[^>]*aria-label=["']資格の要点["'][^>]*>[\s\S]*?<\/aside>/)?.[0];
+  if (!panel) fail('Missing qualification quick facts: '+pathname);
+  if (panel.includes('勉強時間')) fail('Unsupported study hours in quick facts: '+pathname);
+}
+
 
 for (const pathname of [
   '/docs/business/',

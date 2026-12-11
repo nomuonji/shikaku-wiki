@@ -165,31 +165,35 @@ function explicitStudyHours(frontMatter) {
   };
 }
 
-const NEGATIVE_STUDY_HOURS = /見つから|削除し|掲載しな|情報なし|確認できな|不明|載せませ|採用しな|撤回|過去の/;
+const NEGATIVE_STUDY_HOURS = /見つから|削除し|掲載しな|掲載しませ|情報なし|確認できな|再現できな|不明|載せませ|採用しな|撤回|過去の|以前掲載|根拠.{0,12}(?:ない|なし)|裏付け.{0,12}(?:ない|なし)|公式基準.{0,12}(?:ない|ありませ)|誤り/;
+const STUDY_HOURS_VALUE = /(?:勉強時間|学習時間)(?:の(?:目安|目標|見積もり))?\s*(?:は|[:：|｜])\s*(?:約|およそ|概ね|おおむね)?\s*(\d{1,4})(?:\s*(?:時間)?\s*[～〜~\-–—]\s*(\d{1,4}))?\s*時間/;
 
 function extractStudyHours(body) {
-  const samples = [
-    body.match(/勉強時間[\s\S]{0,420}/)?.[0] ?? '',
-    body.match(/学習時間[\s\S]{0,420}/)?.[0] ?? '',
-  ];
-  for (const sample of samples) {
-    if (!sample || NEGATIVE_STUDY_HOURS.test(sample)) continue;
-    // Skip if this looks like exam duration rather than study time
-    if (/試験時間|試験の時間|学科\s*\d+\s*題/.test(sample) && !/勉強時間|学習時間/.test(sample.slice(0, 50))) continue;
-    const range = sample.match(/(\d{1,4})\s*(?:時間)?\s*[～〜~\-–—]\s*(\d{1,4})\s*時間/);
-    if (range) {
-      const first = Number(range[1]);
-      const second = Number(range[2]);
-      const min = Math.min(first, second);
-      const max = Math.max(first, second);
-      return {min, max, label: `${min}〜${max}時間`};
-    }
-    const single = sample.match(/(\d{1,4})\s*時間/);
-    if (single) {
-      const value = Number(single[1]);
-      return {min: value, max: value, label: `約${value}時間`};
+  // Never search across the next sentence, paragraph or table cell for a number.
+  // A heading or a negative assertion is not evidence of a study-hour estimate.
+  const values = [];
+  for (const block of body.split(/\n\s*\n/)) {
+    if (NEGATIVE_STUDY_HOURS.test(block)) continue;
+    for (const line of block.split(/\r?\n/)) {
+      for (const sentence of line.split(/[。！？]/)) {
+        const text = sentence.replace(/\*\*|__/g, '');
+        if (/試験時間|試験の時間|学科\s*\d+\s*題|試験の所要時間|制限時間/.test(text)) continue;
+        const match = text.match(STUDY_HOURS_VALUE);
+        if (!match) continue;
+        // A decimal prefix/suffix or an immediately following "分" must not
+        // be silently interpreted as a different whole-hour study estimate.
+        const first = Number(match[1]);
+        const second = match[2] === undefined ? first : Number(match[2]);
+        const tail = text.slice((match.index ?? 0) + match[0].length);
+        if (/^\s*\d+\s*分/.test(tail)) continue;
+        const min = Math.min(first, second), max = Math.max(first, second);
+        values.push({min, max, label: min === max ? `約${min}時間` : `${min}〜${max}時間`});
+      }
     }
   }
+  // Conflicting implicit estimates need explicit editorial metadata.
+  const first = values[0];
+  if (first && values.every(value => value.min === first.min && value.max === first.max)) return first;
   return {min: null, max: null, label: '情報なし'};
 }
 
