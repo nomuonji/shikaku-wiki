@@ -3,6 +3,7 @@ title: "GitLab認定 Fundamentals Associate"
 description: "GitLab Certified Fundamentals Associateの現行試験は英語50問・75分。受験料、合格基準75％、14日間の受験期限、無料学習とCI/CD専門認定の違いを公式情報から解説。"
 official_url: "https://university.gitlab.com/courses/gitlab-certified-fundamentals-associate"
 credential_type: "民間資格"
+exam_method: "オンライン"
 qualification_status: "active"
 verified_at: "2026-12-11"
 ---
