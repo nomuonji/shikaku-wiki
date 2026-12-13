@@ -1,7 +1,7 @@
 ---
 title: "YouTube 認定資格 (YouTube Certified)"
 description: "YouTube Certifiedは一般のYouTuber資格ではなく、パートナー経由の制限付きコースです。公式は推奨や能力保証をせず、個人バッジは無効、企業認定は中断中です。"
-verified_at: "2026-10-01"
+verified_at: "2026-12-14"
 ---
 
 # YouTube 認定資格 (YouTube Certified)
@@ -24,6 +24,20 @@ YouTube 認定資格（YouTube Certified）は、一般公開の「YouTuber 資�
 
 また、公開の [YouTube クリエイターアカデミー](https://www.youtube.com/creators/) の学習コンテンツや、YouTube パートナープログラム（収益化）の対象条件とも別物です。コース修了がチャンネル成長や収益化を保証するわけではありません。
 
+## 受講先を選ぶ：YouTube Certified と Skillshop の違い
+
+2026年7月17日公開と表示される [Skillshop の YouTube Music 認定資格](https://skillshop.exceedlms.com/student/path/16736-youtube-music) もあります。YouTube ヘルプが説明するパートナー限定コースとは、案内ページと受講入口を区別して確認しましょう。
+
+| 選択肢 | 何を学ぶか | 受講・修了の確認先 |
+| --- | --- | --- |
+| YouTube Certified | パートナー業務、権利管理、高度な分析 | パートナーマネージャーの支援または Content ID アクセスが必要。個人バッジの新規発行なし |
+| Skillshop の YouTube Music 認定資格 | 音楽チャンネル戦略、プロモーション、分析、収益、著作権 | 公開コース案内に標準4時間・上級・修了認定・必須の理解度テストと表示。ログイン後の個別受講資格、費用、有効期限は今回未確認 |
+| YouTube クリエイター向け公開学習 | チャンネル開設・運用など | [クリエイター向け公式サイト](https://www.youtube.com/creators/)。公開学習だけで資格を取得する制度とは限らない |
+
+例えば、音楽チャンネルを運用する人は Skillshop のコース詳細と自身のアカウントでの受講可否を先に確認します。Content ID を管理する業務で従来の YouTube Certified が必要なら、パートナー担当者への相談が入口です。一般的な動画投稿の勉強が目的なら、認定取得を前提にせず公開教材から始められます。
+
+Skillshop の修了認定が従来の個人バッジを復活させた、あるいは Content ID アクセスや収益化資格を付与するという意味ではありません。従来コースの75%・18か月という条件を Skillshop 側にもそのまま適用できるとは確認できていません。
+
 ## 概要
 YouTube 認定資格は、条件を満たしたクリエイターやパートナーが、著作権管理や高度な分析など YouTube の高度なシステムやツールを活用できるようにするための一連のコースです。一般の視聴者向け資格や、個人の発信スキルを公式が保証する制度ではありません。
 
@@ -39,7 +53,7 @@ YouTube 認定資格は、条件を満たしたクリエイターやパートナ
 | 受験料 | 公式ヘルプに受験料の記載なし（参加は招待・パートナー経路） |
 | 受験資格 | パートナー マネージャーのサポート、または Content ID へのアクセス権を持つクリエイター／パートナー。加えて Google アカウントと現行の YouTube ポリシー遵守 |
 | 有効期限 | 修了証は 18 ヶ月間有効。その後は再受験が必要 |
-| 再受験 | 不合格の場合は 24 時間後以降に再受験可能。回数制限の記載なし |
+| 再受験 | 不合格の場合は 24 時間後以降に再受験可能。公式ヘルプでは何回でも受験可能 |
 | 試験方式 | オンライン |
 
 ## 学習範囲・シラバス
@@ -76,7 +90,8 @@ YouTube 認定資格は、条件を満たしたクリエイターやパートナ
     - 公式は学習時間の固定値を公開していません。教材を自分のペースで完了してから試験を受けます。
 
 ## 公式情報
-- 制度確認日: 2026年10月1日
+- [Skillshop：YouTube Music 認定資格](https://skillshop.exceedlms.com/student/path/16736-youtube-music)
+- 制度確認日: 2026年12月14日
 - [YouTube 認定資格プログラムの概要](https://support.google.com/youtube/answer/6145904?hl=ja)
 - [YouTube 認定資格コースの受講](https://support.google.com/youtube/answer/7380223?hl=ja)
 - [YouTube クリエイターアカデミー](https://www.youtube.com/creators/)
