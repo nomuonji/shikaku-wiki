@@ -1,7 +1,7 @@
 ---
 title: "カラーコーディネーター検定 スタンダードと色彩検定3級の違い"
 description: "カラーコーディネーター検定の旧3級を探す人へ。色彩検定3級との違い、スタンダードの受験料が5,500円と7,700円に分かれる理由、在宅受験で使う色見本を紹介。背景色の比較図と公式例題で学習範囲も試せます。"
-exam_method: "IBT／CBT"
+exam_method: "オンライン（IBT）／CBT"
 qualification_status: "active"
 official_url: "https://kentei.tokyo-cci.or.jp/color/exam-info/"
 verified_at: "2026-12-17"
