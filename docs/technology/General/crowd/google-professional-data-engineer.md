@@ -1,25 +1,24 @@
 ---
 title: "Google Professional Data Engineer"
-description: "集める・ためる・分析するの流れを設計できる。数字で意思決定がしやすくなる。Google Cloud Professional Data Engineerは、データを取り込み、変換・処理し、安全に保存・提供するクラウドデータ基盤の設計・運用を評価する認定です。"
+description: "Google Cloud Professional Data Engineerはクラウドデータ基盤の設計・運用を評価する認定です。初回試験と、有効な認定を延長する場合の更新試験・Google Skillsの違いを整理します。"
 ---
 
 # Google Professional Data Engineer
 
-## 概要
+## 初回と更新は、選べる手続きが異なる
 
-【GCP データエンジニア】集める・ためる・分析するの流れを設計できる。数字で意思決定がしやすくなる。
+| 選択肢 | 対象・条件 | 費用・期間 |
+| --- | --- | --- |
+| 標準試験 | 初回または更新。受験の前提資格なし。日本語・英語に対応 | 2時間、200米ドル（税別）、認定は2年 |
+| 更新専用試験 | 有効な認定があり、更新対象期間に入っている人 | 1時間、100米ドル（税別）、更新後は2年 |
+| Google Skillsの指定学習 | 認定保有者。資格アカウントを連携して、対象の学習ルート・修了条件を確認 | 対象コース・バッジを有効期間の最後の1年に完了、更新後は1年 |
 
-## 公式情報
+初めて受けるなら標準試験です。短い更新試験や学習による更新は、初回試験の代わりにはなりません。各方式の対象は、予約や学習を始める前に公式案内と自身の資格ダッシュボードを見てください。
 
-- [公式サイト](https://cloud.google.com/learn/certification/data-engineer)
-
-## ハッシュタグ
-
-- #資格 #GCP #データ
 ## Data Engineer認定の評価領域
 Google Cloud Professional Data Engineerは、データを取り込み、変換・処理し、安全に保存・提供するクラウドデータ基盤の設計・運用を評価する認定です。公式試験ガイドでは、データ処理システムの設計、データの取り込み・処理・保存、分析用データの準備、ワークロードの保守・自動化・監視といった領域を扱います。BigQueryの操作だけに限定されず、要件に応じてストリーム処理やバッチ処理、アクセス管理、可用性、コストを選ぶ力が必要です。受験前は試験ガイドの各タスクを自分の実務・演習経験に照らし、弱い領域のハンズオンを優先してください。
 
 ## Associate Cloud Engineer等との違い
-Associate Cloud EngineerはGoogle Cloud環境へのデプロイや運用の基礎を広く確認するのに対し、Professional Data Engineerはデータ業務に専門を寄せています。BigQueryでSQLを実行した経験だけでなく、データの流れや品質・セキュリティ、処理失敗時の運用まで説明できる人に向きます。公式は実務経験を推奨していますが、必須の前提資格とは限りません。Professional認定には有効期間と更新試験があるため、資格維持に必要な継続学習も取得判断に含めましょう。
+Associate Cloud EngineerはGoogle Cloud環境へのデプロイや運用の基礎を広く確認するのに対し、Professional Data Engineerはデータ業務に専門を寄せています。BigQueryでSQLを実行した経験だけでなく、データの流れや品質・セキュリティ、処理失敗時の運用まで説明できる人に向きます。公式の推奨は業界経験3年以上（うちGoogle Cloudでの設計・管理1年以上を含む）です。これは受験の必須条件ではありません。BigQuery操作だけに慣れた段階なら、処理失敗時の復旧やデータのアクセス管理まで手を動かし、標準試験を受ける時期を決める目安にしてください。
 
-試験時間・形式・受験料・推奨経験・更新期間は改訂される可能性があります。[Google CloudのProfessional Data Engineer公式ページ](https://cloud.google.com/learn/certification/data-engineer)と現行試験ガイドで確認してください。確認日: 2026-09-24。
+試験時間・形式・受験料・推奨経験・更新期間は改訂される可能性があります。[Google CloudのProfessional Data Engineer公式ページ](https://cloud.google.com/learn/certification/data-engineer)と現行試験ガイドで確認してください。確認日: 2026-12-18。
