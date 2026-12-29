@@ -3,23 +3,34 @@ title: "CKAD"
 description: "CKADはKubernetes環境でアプリケーションを定義・配備・運用する開発者向け認定です。Linux Foundationの現行案内では、アプリ設計・構築、デプロイ、可観測性・保守、環境設定・セキュリティ、サービスとネットワークを評価します。"
 ---
 
-# CKAD
+# CKAD（Certified Kubernetes Application Developer）
 
-## 概要
+## Kubernetesのどの仕事を証明するか
 
-【CKAD】Kubernetes上でアプリを動かす力。更新作業が落ち着いてできる。
+CKADはKubernetes上でアプリケーションを設計し、配置して、動作や更新時の問題を調べられるかを実技で評価する資格です。CKAはクラスター管理、CKSはクラスターやコンテナのセキュリティが中心です。自分がアプリ開発者として稼働設定や更新を担うならCKADが候補になります。CKADの受験に前提資格はありません。
 
-## 公式情報
+## 試験の条件と購入時の判断
 
-- [公式サイト](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)
+| 項目 | 現行公式条件 |
+| --- | --- |
+| 方式 | 監督付きオンラインの実技 |
+| 時間 | 2時間 |
+| 合格 | 66%以上 |
+| 資格有効期限 | 2年 |
+| 通常の受験資格期間 | 購入から12か月 |
+| 不合格時 | 条件を満たせば1回再受験 |
+| 試験のみの表示価格 | 445米ドル |
 
-## ハッシュタグ
+[公式ページ](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)と[公式FAQ](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks)で確認した2026年12月25日の条件です。割引や申込商品によって内容は変わります。通常の試験購入ではシミュレーターに2回アクセスでき、各回の有効期間は開始後36時間ですが、CKAD-SINGLEなど商品によって含まれません。学習コース付き商品が必須ではありません。
 
-- #資格 #Kubernetes #Dev
-## CKADはKubernetes上のアプリ運用を実演する
-CKADはKubernetes環境でアプリケーションを定義・配備・運用する開発者向け認定です。Linux Foundationの現行案内では、アプリ設計・構築、デプロイ、可観測性・保守、環境設定・セキュリティ、サービスとネットワークを評価します。知識問題を選択するだけでなく、実際にクラスター上でコマンドやマニフェストを扱う実技型試験です。Pod、Deployment、Service、ConfigMap、Secretなどを、目的に沿って短時間で構成できる経験が役立ちます。試験対策では、正しいマニフェストを一から作るだけでなく、既存リソースを読み、エラーを切り分ける練習も行います。
+再受験は不合格後に同じ注文で受け直す機会で、資格取得後の2年の期限とは別です。[再受験ポリシー](https://training.linuxfoundation.org/about/policies-2-2026/certification-exam-retake-policy/)には原則として購入からの12か月内に受ける条件があります。締切近くの初回受験は再受験日程をとれないおそれがあります。
 
-## CKA・CKSとの違い
-CKADはアプリケーションのデプロイと運用が中心です。CKAはクラスター管理、CKSはセキュリティに重点を置くため、担当職務から選びます。コンテナやマイクロサービスの基本がまだ曖昧なら、まずローカル環境でPodとServiceを動かし、kubectlの基本操作を習得してから本試験へ進む方が時間を使いやすくなります。申込商品には受験期間や模擬試験等が含まれる場合があるため、購入条件を確認し、練習可能な期間も考慮してください。
+## 練習時の確認：アプリが動かない原因を区別する
 
-試験の現行ドメイン比率や利用条件は変わります。[Linux FoundationのCKAD公式案内](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/)の試験ガイドを申込前に確認してください。確認日: 2026-09-24。
+架空ですが、更新したWebアプリが正常に起動しない場面を考えます。Deploymentの希望するPod数と実際の稼働数が一致するか、Podの状態やログから起動失敗なのか設定不一致なのかを確認します。Podが稼働していても通信できない場合は、Serviceの対象ラベルとアプリのポートを別に見直します。すべてを一度に作り直すより、どの段階で状態が期待と違うのかを切り分ける練習です。
+
+CKADは複数の実技タスクをコマンドラインで解きます。アプリの設計・構築、デプロイ、観測・保守、環境設定・セキュリティ、サービスとネットワークが対象です。練習では正しい設定を作るだけでなく、安全な練習環境の既存リソースを読んで修正し、必要な確認を終えるまでを時間内に行います。これは独自例で、公式の試験問題ではありません。
+
+公式販売ページでは2026年12月25日の環境をKubernetes v1.37と表示しています。公式FAQの掲載版が異なる時期もあり、環境は新しいマイナーバージョンに追随するため、購入時の表記だけでなく受験直前の[公式FAQと試験案内](https://docs.linuxfoundation.org/tc-docs/certification/faq-cka-ckad-cks)を確認してください。
+
+制度確認日：2026年12月25日
