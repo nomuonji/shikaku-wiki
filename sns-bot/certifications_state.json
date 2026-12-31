@@ -1,5 +1,5 @@
 {
-  "lastCategoryKey": "医療",
+  "lastCategoryKey": "安全・防災",
   "categories": {
     "IT": {
       "lastIndex": 64
@@ -29,7 +29,7 @@
       "lastIndex": 9
     },
     "安全・防災": {
-      "lastIndex": 25
+      "lastIndex": 26
     },
     "建設": {
       "lastIndex": 18
