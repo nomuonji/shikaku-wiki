@@ -1,6 +1,6 @@
 ---
 title: "MOS PowerPoint Associate"
-description: "MOS PowerPoint 365・2019の受験料、実技試験の内容、随時試験の選び方、単科目合格とMOS Associate称号の違いを解説。"
+description: "MOS PowerPoint 365・2019の受験料、実技試験の内容、随時試験、2019と365混在時の認定条件、資格の有効期間を解説。"
 ---
 
 # MOS PowerPoint Associate
@@ -43,7 +43,26 @@ MOS PowerPointは、Microsoft PowerPointを操作してプレゼンテーショ�
 
 PowerPointの一般レベルに合格すると、PowerPoint科目の合格認定を受けられます。一方、複数アプリの技能を示すMOS Associateの称号は、PowerPoint一科目だけでは取得できません。
 
-例えば、Excel・Word・PowerPointの一般レベル3科目を同じバージョン、同じサーティポートIDで合格する方法があります。2019と365の科目を混在させたい場合は、公式の[称号と認定条件](https://mos.odyssey-com.co.jp/about/master.html)に掲載されている組合せを事前に確認してください。
+### すでに2019を取得しているなら、何を追加で受けるか
+
+MOS 365 Associateは、Excel・Word・PowerPoint・Outlookのうち異なる3アプリの一般レベルを対象とし、2019と365の組合せにも対応しています。ただし、同じアプリを別バージョンでもう一度取得しても、別のアプリ1科目分にはなりません。認定条件上の区別は、[公式の混在認定条件（PDF）](https://mos.odyssey-com.co.jp/about/mos365.pdf#page=1)で確認できます。
+
+| 取得済みの科目 | 次に受ける科目 | MOS 365 Associateへの効果 |
+| --- | --- | --- |
+| Word 2019・PowerPoint 2019 | Excel 365 | 3つ目のアプリになり、称号の条件を満たす |
+| Word 2019・PowerPoint 2019 | PowerPoint 365 | 取得済みのアプリなので、3つ目として数えない |
+| Excel 365・Word 365 | PowerPoint 365 | 積み上げた3科目で称号の条件を満たす |
+
+例えば1行目の受験者が、最新バージョンにそろえようとして先にPowerPoint 365を受けると、操作技能を示す科目認定は得られても、称号のためにはさらに別の科目が必要です。称号だけを目的にしている場合、既取得科目を確認してから申し込むことで、不要な一般受験料12,980円の支出を避けられます。すべての合格科目は同じサーティポートIDに登録してください。
+
+### 取得済み科目の有効期間を確かめる
+
+2025年9月24日以降に合格した科目は合格日から5年間有効です。境界日より前の合格科目にはこの有効期間は設定されません。[2025年の公式発表](https://mos.odyssey-com.co.jp/news/2025/0723.html)では、科目ごとの期間がデジタル認定証に記載されると案内しています。
+
+- 2025年9月23日に合格したPowerPoint：有効期間の設定なし。
+- 2025年9月24日に合格したPowerPoint：その合格日を起点とする5年間。
+
+これは資格を取得したという過去の事実を消す制度ではありません。今の技能を証明する必要がある場合には、応募先や提出先の現在の要件とデジタル認定証の表示を確認してから、再受験が必要か判断してください。
 
 ## 難易度と対策
 
@@ -57,7 +76,7 @@ PowerPointの一般レベルに合格すると、PowerPoint科目の合格認定
 
 ## 受験の注意点
 
-学割で申し込む場合は受験当日に学生証を持参してください。試験会場の実施バージョン、予約状況、申込条件は受験前に確認してください。
+学割で申し込む場合は受験当日に学生証を持参してください。試験会場の実施バージョン、予約状況、申込条件は受験前に確認してください。申込確定後の科目・バージョン変更や返金は原則できないので、支払う前に取得済み科目との重複を確認してください。
 
 ## 公式情報
 
@@ -66,10 +85,9 @@ PowerPointの一般レベルに合格すると、PowerPoint科目の合格認定
 - [PowerPoint 365の試験概要・出題範囲](https://mos.odyssey-com.co.jp/outline/powerpoint365.html)
 - [PowerPoint 2019の試験概要・出題範囲](https://mos.odyssey-com.co.jp/outline/powerpoint365and2019.html)
 - [MOSの称号](https://mos.odyssey-com.co.jp/about/master.html)
+- [2019・365混在認定条件（PDF）](https://mos.odyssey-com.co.jp/about/mos365.pdf#page=1)
+- [有効期間に関する公式発表](https://mos.odyssey-com.co.jp/news/2025/0723.html)
+- [申込・受験の手続き](https://mos.odyssey-com.co.jp/exam/)
 - [受験料・価格](https://mos.odyssey-com.co.jp/exam/examfee.html)
 
-（確認日: 2026-12-12）
-
-## ハッシュタグ
-
-- #資格 #MOS #資料作成
+（確認日: 2027-01-02）
